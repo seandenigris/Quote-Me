@@ -17,8 +17,7 @@ QuTranscript >> delete [
 	self subjectModel transcript: nil.
 	self subjectModel: nil.
 	
-	self pageID ifNil: [ ^ self ].
-	self lepiterPage removeSelf
+	self lepiterPageEnsureRemoved
 ]
 
 { #category : 'accessing' }
