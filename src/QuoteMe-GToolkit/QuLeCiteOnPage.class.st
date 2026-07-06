@@ -132,7 +132,15 @@ QuLeCiteOnPage >> sourceSnippets: anObject [
 
 { #category : 'accessing' }
 QuLeCiteOnPage >> sourceSnippetsAdd: aSnippet [
-	^ self sourceSnippets add: aSnippet
+	
+	(aSnippet isKindOf: QuLeTranscriptLineSnippet)
+		ifTrue: [ self sourceSnippets add: aSnippet ]
+		ifFalse: [ 
+			| lineSnips |
+			lineSnips := aSnippet children select: [ :aChild |
+				aChild isKindOf: QuLeTranscriptLineSnippet ].
+				
+			lineSnips do: [ :aChild | self sourceSnippets add: aChild ] ]
 ]
 
 { #category : 'accessing' }
