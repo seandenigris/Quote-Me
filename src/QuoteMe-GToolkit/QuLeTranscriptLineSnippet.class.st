@@ -228,7 +228,13 @@ QuLeTranscriptLineSnippet >> previousLineSnippetDo: aBlock ifNone: noneBlock [
 { #category : 'accessing' }
 QuLeTranscriptLineSnippet >> quLeSourceText [
 
-	^ (self speaker fullName, ', ', self transcriptable quLeSourceText) asRopedText
+	| sourceString |
+	sourceString := String streamContents: [ :str |
+		self speaker ifNotNil: [ :spkr |
+			str << spkr fullName << ', ' ].
+		str << self transcriptable quLeSourceText asString ].
+		
+	^ sourceString asRopedText
 ]
 
 { #category : 'accessing' }
