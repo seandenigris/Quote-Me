@@ -1,15 +1,16 @@
 Class {
-	#name : #BaselineOfQuoteMe,
-	#superclass : #BaselineOf,
-	#category : #BaselineOfQuoteMe
+	#name : 'BaselineOfQuoteMe',
+	#superclass : 'BaselineOf',
+	#category : 'BaselineOfQuoteMe',
+	#package : 'BaselineOfQuoteMe'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 BaselineOfQuoteMe class >> isDynabook [
 	^ true
 ]
 
-{ #category : #baseline }
+{ #category : 'baseline' }
 BaselineOfQuoteMe >> baseline: spec [
 	<baseline>
 
@@ -31,7 +32,7 @@ BaselineOfQuoteMe >> baseline: spec [
 		spec package: #'QuoteMe-GToolkit' with: [ spec requires: #(QuoteMe #ObjectiveLepiter) ] ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BaselineOfQuoteMe >> customProjectAttributes [
 
 	^ self isGTImage
@@ -41,9 +42,7 @@ BaselineOfQuoteMe >> customProjectAttributes [
 	"This is just for code generation purposes. To have an effect, it needs to be on the instance-side, but that could hide problems in other baselines because DeNigrisPreferences is not guaranteed to be loaded"
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BaselineOfQuoteMe >> isGTImage [
-	
-	^ RPackageOrganizer default packageNames anySatisfy: [ :pn | pn beginsWith: 'Lepiter-' ].
-	"Implementation note: used to check for GToolkit prefix, but P7 has a GToolkit-Examples package. Lepiter, OTOH, could only be loaded in a GT image"
+	^ Smalltalk globals hasClassNamed: #GtWorld
 ]

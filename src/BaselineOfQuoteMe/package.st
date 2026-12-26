@@ -1,1 +1,1 @@
-Package { #name : #BaselineOfQuoteMe }
+Package { #name : 'BaselineOfQuoteMe' }
