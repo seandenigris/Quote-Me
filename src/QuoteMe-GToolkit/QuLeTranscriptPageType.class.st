@@ -45,7 +45,7 @@ QuLeTranscriptPageType class >> exampleEmptyPage [
 { #category : 'initialization' }
 QuLeTranscriptPageType class >> initialize [
 
-	self updatePrimaryDBPageTypes
+	self updatePageTypes
 ]
 
 { #category : 'accessing' }
